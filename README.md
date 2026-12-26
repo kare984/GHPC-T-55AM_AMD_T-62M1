@@ -1,6 +1,6 @@
 # T-55AM / T-55AMD / T-62M1 · Gunner, HEAT, PC!
 
-[简体中文](README.zh-CN.md) · [Download the full package v0.1.3](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.3/T-55AM-AMD-T-62M1-0.1.3-full.zip) · [Release notes](CHANGELOG.md) · [Report an issue](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/issues)
+[简体中文](README.zh-CN.md) · [Download the full package v0.1.4](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.4/T-55AM-AMD-T-62M1-0.1.4-full.zip) · [Release notes](CHANGELOG.md) · [Report an issue](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/issues)
 
 Choose each of the three vehicles separately or see them side by side in the showcase. The T-55AM and T-55AMD have independent loadouts, both with 3D3 smoke by default. The T-55AMD carries eight Drozd countermeasures. The T-62M1 uses its own 115 mm ammunition.
 
@@ -41,6 +41,12 @@ Use the unit ID above as the prefix for each profile.
 Each vehicle accepts 1–42 rounds. Set a type to zero to omit it. A negative count or an invalid total falls back to that vehicle's preset. Wet racks hold 18 rounds on each T-55 and 16 on the T-62M1. Each type starts with at least two rounds in the ready rack when available. A single round also goes in the ready rack. Remaining slots are filled proportionally. Native loading and restocking then take over. A full load normally shows one in the chamber and 41 in the racks.
 
 A zero replacement rate leaves direct selection enabled. The two T-55 rolls are independent. A slot that fails both rolls keeps the stock vehicle. When both succeed the group favors a missing variant. With both rates at 100%, two or more T55A slots in one platoon request guarantee both models. Extra slots are randomized. Single spawns roll individually. T62M1 only replaces T62. Mods which change the source key earlier in the mission setup can take precedence. Check ATAC's campaign replacements if no T55A slots remain.
+
+## Hit surfaces and Drozd
+
+- Realigned the hull, turret, mantlet, barrel, skirts and tracks to each vehicle’s model. Track hit surfaces move with the suspension. Composite ratings are unchanged.
+- Drozd expends one round per incoming projectile, even if several T-55AMDs detect it. A miss, repeat detection by another T-55AMD or fragments from the same shot cannot trigger a second launch. Separate projectiles are still handled independently, even in one frame. Existing `AMD APS` settings still apply.
+- Press **Reticle Illumination** (default `I`) in the active sight to switch between dark and illuminated red markings. Illumination starts on at night and off by day. Each sight remembers its own setting and uses your GHPC key binding.
 
 ## Controls and optics
 
@@ -86,6 +92,6 @@ Install the .NET 8 SDK. In PowerShell, run the following from the repository roo
 .\build.ps1 -Bin "D:\Games\Gunner HEAT PC\Bin"
 ```
 
-The build reads GHPC and MelonLoader references from that folder and writes `Staging/Mods/TrioPack.dll`. Install the matching [full ZIP](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.3/T-55AM-AMD-T-62M1-0.1.3-full.zip) for meshes and textures, then replace the DLL in `Bin/Mods`. GitHub source archives contain the build inputs only.
+The build reads GHPC and MelonLoader references from that folder and writes `Staging/Mods/TrioPack.dll`. Install the matching [full ZIP](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.4/T-55AM-AMD-T-62M1-0.1.4-full.zip) for meshes and textures, then replace the DLL in `Bin/Mods`. GitHub source archives contain the build inputs only.
 
 An unofficial GHPC mod by KARE. Game and third-party assets belong to their respective owners.

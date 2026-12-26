@@ -72,6 +72,7 @@ namespace Kare.Trio
         readonly Vector3 rest;
         float recoil;
         readonly SightDisplay display = new SightDisplay();
+        readonly ReticleLight illumination = new ReticleLight();
         readonly CameraSlot day, night;
         readonly FireControlSystem fcs;
         readonly PostMeshComp[] original = Array.Empty<PostMeshComp>();
@@ -244,7 +245,7 @@ namespace Kare.Trio
             // selected. Inhibits and the laser status do not unload the gun.
             var feed = gun ? gun.Feed : null;
             bool loaded = feed && feed.AmmoTypeInBreech != null && !feed.Reloading && !feed.Cycling;
-            display.Show(cam.fieldOfView, fcs.CurrentRange, index, row, fcs.ReportedRange, fcs.RangeInvalid || fcs.FcsFault, loaded);
+            display.Show(cam.fieldOfView, fcs.CurrentRange, index, row, fcs.ReportedRange, fcs.RangeInvalid || fcs.FcsFault, loaded, index != 2 && illumination.Read(eye));
         }
         internal void Suspend()
         {

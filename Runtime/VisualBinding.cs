@@ -91,6 +91,7 @@ namespace Kare.Trio
             RoofStation.Attach(vehicle, rig["bone_mg_aa_h_01"].joint, rig["bone_mg_aa_v_01"].joint,
                 rig["emtr_mg_aa_flame_01"].joint, "DShKM");
             gameHits = new GameHitBinding(owner, inspection);
+            gameHits.AttachBelts(left, right);
             ready = true;
         }
 
@@ -242,6 +243,7 @@ namespace Kare.Trio
                 return;
             Pose(false);
             stations?.Align();
+            gameHits?.Step();
         }
 
         void LateUpdate()

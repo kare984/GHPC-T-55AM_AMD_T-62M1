@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Linq;
 using GHPC;
 using GHPC.Weapons;
@@ -62,7 +63,11 @@ namespace Kare.Trio
         static readonly FieldInfo nonTerrainFx = AccessTools.Field(typeof(LiveRound), "_didNonTerrainImpactVfx");
         static readonly FieldInfo detonated = AccessTools.Field(typeof(LiveRound), "_detonated");
         readonly Tube[] slots = new Tube[8];
-        readonly NativeShotInfo[] used = new NativeShotInfo[8];
+        // A pooled projectile receives a fresh ShotInfo on Init. Keep one
+        // weak claim across all AMD units, including unsuccessful attempts.
+        static readonly object attempted = new object();
+        static readonly ConditionalWeakTable<NativeShotInfo, object> claims = new ConditionalWeakTable<NativeShotInfo, object>();
+        enum Response { None, Miss, Stopped }
         readonly Material loadedMetal;
         readonly Vehicle owner;
         readonly Transform turret;
@@ -108,13 +113,18 @@ namespace Kare.Trio
         internal void Release()
         {
             rigs.Remove(this);
-            Array.Clear(used, 0, used.Length);
         }
         internal void Sync()
         {
-            foreach (var s in slots)
+            for (int i = 0; i < slots.Length; i++)
+            {
+                var s = slots[i];
                 if (!s.spent && s.charge && s.charge.IsDestroyed)
+                {
                     s.Spend();
+                    MelonLogger.Msg("[T55AMD] Drozd damaged slot=" + (i + 1) + " unit=" + owner.GetInstanceID() + " available=" + Available());
+                }
+            }
         }
         internal int Available()
         {
@@ -193,33 +203,33 @@ namespace Kare.Trio
             }
             return true;
         }
-        bool Observe(LiveRound r, float dt, float speed, float chance)
+        Response Observe(LiveRound r, float dt, float speed, float chance)
         {
             if (!owner || !turret || !owner.isActiveAndEnabled || owner.Destroyed || r.Shooter == owner || ReferenceEquals(r.ShotInfo.Shooter, owner))
-                return false;
+                return Response.None;
             var pos = r.transform.position;
             var centre = turret.TransformPoint(origin);
             float travel = speed * dt;
             float far = Tuning.Detect + travel;
             if ((pos - centre).sqrMagnitude > far * far)
-                return false;
-            for (int i = 0; i < used.Length; i++)
-                if (ReferenceEquals(used[i], r.ShotInfo))
-                    return false;
+                return Response.None;
             var heading = StepDirection(r, dt);
             if (!Approach(pos, heading, centre, Tuning.Detect, Tuning.Miss, out var detection) || detection > travel)
-                return false;
+                return Response.None;
             if (!Approach(pos, heading, centre, Tuning.Intercept, Tuning.Miss, out var entry) || entry > travel)
-                return false;
+                return Response.None;
             var contact = pos + heading * entry;
             int index = Select(contact - centre);
             if (index < 0)
-                return false;
+                return Response.None;
             var slot = slots[index];
             var socket = slot.tube.position;
             if (!Clear(pos, contact) || !Clear(socket, contact))
-                return false;
-            used[index] = r.ShotInfo;
+                return Response.None;
+            // Run on the game thread. Claim before spending, replay or FX
+            // callbacks. A blocked shot has not claimed anything.
+            var shot = r.ShotInfo;
+            claims.Add(shot, attempted);
             bool success = chance >= 1f || UnityEngine.Random.value < chance;
             slot.Spend();
             r.Story?.TryAddStoryEvent("Drozd " + slot.tube.name + (success ? " interception" : " miss"));
@@ -231,23 +241,24 @@ namespace Kare.Trio
                 }
                 catch (Exception ex) { MelonLogger.Warning("[T55AMD] APS visual " + ex.Message); }
             }
-            MelonLogger.Msg("[T55AMD] Drozd fired slot=" + (index + 1) + " success=" + success + " available=" + Available());
+            MelonLogger.Msg("[T55AMD] Drozd fired slot=" + (index + 1) + " success=" + success + " available=" + Available() +
+                " shot=" + shot.Id + " unit=" + owner.GetInstanceID());
             if (!success)
-                return false;
+                return Response.Miss;
             Finish(r, contact, owner);
-            return true;
+            return Response.Stopped;
         }
         static bool BeforeRound(LiveRound __instance, float __0)
         {
             var r = __instance;
-            if (rigs.Count == 0 || !Tuning.Enabled || !r || r.Pooled || r.IsDestroyed || r.IsSpall || r.Info == null || r.ShotInfo == null ||
+            if (rigs.Count == 0 || !Tuning.Enabled || !r || r.Pooled || r.IsDestroyed || r.IsSpall || r.Info == null || r.ShotInfo == null || r.ShotInfo.ParentShot != null ||
                !(__0 > 0) || Time.timeScale == 0 || AarController.InAar)
                 return true;
             float speed = SpeedOf(r);
             if (!(speed > 0))
                 return true;
             float odds = Tuning.Chance(speed);
-            if (odds <= 0 || (r.Info.Caliber > 0 ? r.Info.Caliber : r.Info.Radius * 2000f) < Tuning.Caliber || (bool)detonated.GetValue(r))
+            if (odds <= 0 || (r.Info.Caliber > 0 ? r.Info.Caliber : r.Info.Radius * 2000f) < Tuning.Caliber || (bool)detonated.GetValue(r) || claims.TryGetValue(r.ShotInfo, out _))
                 return true;
             for (int i = 0; i < rigs.Count; i++)
             {
@@ -256,10 +267,19 @@ namespace Kare.Trio
                     continue;
                 try
                 {
-                    if (unit.Observe(r, __0, speed, odds))
-                        return false;
+                    var result = unit.Observe(r, __0, speed, odds);
+                    if (result != Response.None)
+                        return result == Response.Miss;
                 }
-                catch (Exception ex) { unit.faulted = true; MelonLogger.Error("[T55AMD] Drozd " + ex); }
+                catch (Exception ex)
+                {
+                    unit.faulted = true;
+                    MelonLogger.Error("[T55AMD] Drozd " + ex);
+                    if (!r || r.Pooled || r.IsDestroyed)
+                        return false;
+                    if (r.ShotInfo == null || claims.TryGetValue(r.ShotInfo, out _))
+                        return true;
+                }
             }
             return true;
         }

@@ -135,7 +135,7 @@ namespace Kare.Trio
             aperture = Layer("TShSM eyepiece");
             width = -1;
         }
-        internal void Show(float fov, float range, int index, int row, float reported, bool invalid, bool ready)
+        internal void Show(float fov, float range, int index, int row, float reported, bool invalid, bool ready, bool lit)
         {
             if (Screen.width <= 0 || Screen.height <= 0 || !(fov > 0f))
             {
@@ -167,6 +167,9 @@ namespace Kare.Trio
                 float lampScale = nv ? Mathf.Min(instrument, height / 128f, width / 154f) : instrument;
                 meter.Setup(Array.Empty<Vector4>(), lampScale, size, false, draw, nv);
             }
+            centre.SetLit(lit);
+            fixedMarks.SetLit(lit);
+            drum.SetLit(lit);
             meter.SetReading(Mathf.Clamp(Mathf.RoundToInt(reported * .1f), 0, 999), invalid, ready);
             bool active = draw.TryRead(range >= 0f ? range : 0f, row, out var angle, out var graduation);
             if (drum.gameObject.activeSelf != active)
@@ -191,7 +194,16 @@ namespace Kare.Trio
     internal sealed partial class SightLayer : Graphic
     {
         Vector4[] lines;
-        float scale; bool moving, night;
+        float scale; bool moving, night, illuminated;
+
+        internal void SetLit(bool lit)
+        {
+            if (illuminated == lit)
+                return;
+            illuminated = lit;
+            SetVerticesDirty();
+        }
+
         SightDisplay.Drawing face;
         internal void Setup(Vector4[] lines, float scale, Vector2 size, bool moving, SightDisplay.Drawing face = null, bool night = false)
         {
@@ -258,7 +270,9 @@ namespace Kare.Trio
             }
             float radius = night ? Mathf.Max(Mathf.Clamp(Screen.height * .00068f, .78f, 1.59f), scale * .089f) :
                 face != null || moving ? Mathf.Max(.605f, scale * .163f) : Mathf.Clamp(scale * .127f, .66f, 1.69f);
-            Color32 ink = night ? new Color32(255, 62, 48, 248) : new Color32(9, 10, 9, 246);
+            if (illuminated)
+                radius = Mathf.Max(.82f, radius);
+            Color32 ink = night || illuminated ? new Color32(255, 62, 48, 248) : new Color32(9, 10, 9, 246);
             if (moving)
             {
                 DrawDrum(v, ink, radius);

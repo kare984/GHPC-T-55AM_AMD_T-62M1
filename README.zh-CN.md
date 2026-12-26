@@ -1,6 +1,6 @@
 # T-55AM / T-55AMD / T-62M1 · Gunner, HEAT, PC!
 
-[English](README.md) · [下载完整包 v0.1.3](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.3/T-55AM-AMD-T-62M1-0.1.3-full.zip) · [更新记录](CHANGELOG.md) · [问题反馈](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/issues)
+[English](README.md) · [下载完整包 v0.1.4](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.4/T-55AM-AMD-T-62M1-0.1.4-full.zip) · [更新记录](CHANGELOG.md) · [问题反馈](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/issues)
 
 三辆车可单独选择，也能在展示场并排出现。T-55AM 和 T-55AMD 各自配弹，默认都带 3D3 烟雾弹。T-55AMD 有 8 枚主动防护拦截弹，T-62M1 使用独立的 115 毫米弹药。
 
@@ -41,6 +41,12 @@
 每辆车可带 1 至 42 发主炮弹。数量为 0 的弹种不会装车。手动设为负数、总量为 0 或超过 42 时，仅该车回退到默认配弹。两型 T-55 各有 18 个湿式弹架位置，T-62M1 有 16 个。每种已选弹药先在待发架安排两发，只有一发的就放一发。剩余位置按配弹比例分配。装填与补弹沿用游戏弹架机制。装满后，通常可见膛内 1 发、架上 41 发。
 
 替换率 0 会关闭该车型的自动替换，仍可独立生成。两个 T-55 选项各自抽取，均未选中时保留原车。两者同时选中时优先补齐编队中缺少的车型，同时开启 100% 且同一批次内有至少两辆 T55A 时保证各有一辆，多余车位随机分配。单独生成的车位逐个判定。T62M1 只处理 T62。若其他模组先改了来源车型，已改名的车不会再强行替换。ATAC 开启战役选项且将 T55A 全部替换时尤其需要留意。
+
+## 命中区域与主动防护
+
+- 按每辆车的外形重新对齐车体、炮塔、炮盾、炮管、裙板和履带的命中区域，履带命中面随悬挂起伏。各车型的复合装甲数值不变。
+- T-55AMD 的“鸫”对同一枚来弹只消耗一发拦截弹。首次拦截落空、跨车重复检测和同一枚弹的破片都不会再消耗弹药。同一帧的不同来弹仍分别处理。原有 `AMD APS` 设置继续生效。
+- 在当前瞄具中按 **分划照明**（`Reticle Illumination`，默认 `I`）切换黑色和亮红色分划。夜间默认点亮，白天默认关闭。各瞄具独立记忆开关状态，按键跟随游戏设置。
 
 ## 操作与炮镜
 
@@ -88,6 +94,6 @@ T-55AMD 有 8 枚可见拦截弹，按炮塔上的模型管轴分别覆盖。发
 .\build.ps1 -Bin "D:\Games\Gunner HEAT PC\Bin"
 ```
 
-构建脚本引用本机 GHPC 和 MelonLoader，输出 `Staging/Mods/TrioPack.dll`。先用[同版本完整包](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.3/T-55AM-AMD-T-62M1-0.1.3-full.zip)安装网格与贴图，再替换 `Bin/Mods` 下的同名 DLL。GitHub 自动生成的源码包只包含编译所需的项目文件。
+构建脚本引用本机 GHPC 和 MelonLoader，输出 `Staging/Mods/TrioPack.dll`。先用[同版本完整包](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.4/T-55AM-AMD-T-62M1-0.1.4-full.zip)安装网格与贴图，再替换 `Bin/Mods` 下的同名 DLL。GitHub 自动生成的源码包只包含编译所需的项目文件。
 
 KARE 制作的 GHPC 非官方模组。游戏及第三方素材的权利归各自权利人所有。

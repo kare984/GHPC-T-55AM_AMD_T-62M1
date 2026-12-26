@@ -2,6 +2,16 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Releases](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases)
 
+## v0.1.4
+
+- 按每辆车的外形重新对齐车体、炮塔、炮盾、炮管、裙板和履带的命中区域，履带命中面随悬挂起伏。各车型的复合装甲数值不变。
+- T-55AMD 的“鸫”对同一枚来弹只消耗一发拦截弹。首次拦截落空、跨车重复检测和同一枚弹的破片都不会再消耗弹药。同一帧的不同来弹仍分别处理。原有 `AMD APS` 设置继续生效。
+- 在当前瞄具中按 **分划照明**（`Reticle Illumination`，默认 `I`）切换黑色和亮红色分划。夜间默认点亮，白天默认关闭。各瞄具独立记忆开关状态，按键跟随游戏设置。
+
+- Realigned the hull, turret, mantlet, barrel, skirts and tracks to each vehicle’s model. Track hit surfaces move with the suspension. Composite ratings are unchanged.
+- Drozd expends one round per incoming projectile, even if several T-55AMDs detect it. A miss, repeat detection by another T-55AMD or fragments from the same shot cannot trigger a second launch. Separate projectiles are still handled independently, even in one frame. Existing `AMD APS` settings still apply.
+- Press **Reticle Illumination** (default `I`) in the active sight to switch between dark and illuminated red markings. Illumination starts on at night and off by day. Each sight remembers its own setting and uses your GHPC key binding.
+
 ## v0.1.3
 
 Select the T-55AM, T-55AMD or T-62M1 individually, or see all three together on the range. Each vehicle has its own replacement chance and loadout of up to 42 rounds. Both T-55 presets include 3D3 smoke. The T-55AMD has eight working Drozd launchers and separate settings for interception effects.

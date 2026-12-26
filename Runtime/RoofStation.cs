@@ -383,7 +383,7 @@ namespace Kare.Trio
             }
             if (display == null)
                 display = new K10Sight();
-            display.Show(!GHPC.SceneController.IsDaytime);
+            display.Show(!GHPC.SceneController.IsDaytime, sight);
         }
 
         void OnDisable()

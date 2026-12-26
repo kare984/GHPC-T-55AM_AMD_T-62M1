@@ -42,6 +42,13 @@ namespace Kare.Trio
                     for (int j = 0; j < length; j++)
                         f[j] = r.ReadInt32();
                     var mesh = Section(id, v, f);
+                    // The lamp mesh uses the moving housing's pivot. Keep its reflector
+                    // and back faces out of the penetration path.
+                    if (role == "Lamp")
+                    {
+                        shells.Add(id, Plate(id, rig.Mesh(frame), Vector3.zero, Quaternion.identity, mesh, ke, ce, angle));
+                        continue;
+                    }
                     if (role == "Track") role = "";
                     var c = Plate(id, view.Frame(frame), Vector3.zero, Quaternion.identity, mesh, ke, ce, angle);
                     shells.Add(id, c);

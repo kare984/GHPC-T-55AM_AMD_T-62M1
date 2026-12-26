@@ -1,6 +1,6 @@
 # T-55AM / T-55AMD / T-62M1 · Gunner, HEAT, PC!
 
-[简体中文](README.zh-CN.md) · [Download the full package v0.1.4](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.4/T-55AM-AMD-T-62M1-0.1.4-full.zip) · [Release notes](CHANGELOG.md) · [Report an issue](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/issues)
+[简体中文](README.zh-CN.md) · [Download the full package v0.1.5](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.5/T-55AM-AMD-T-62M1-0.1.5-full.zip) · [Release notes](CHANGELOG.md) · [Report an issue](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/issues)
 
 Choose each of the three vehicles separately or see them side by side in the showcase. The T-55AM and T-55AMD have independent loadouts, both with 3D3 smoke by default. The T-55AMD carries eight Drozd countermeasures. The T-62M1 uses its own 115 mm ammunition.
 
@@ -44,6 +44,7 @@ A zero replacement rate leaves direct selection enabled. The two T-55 rolls are 
 
 ## Hit surfaces and Drozd
 
+- The IR searchlights on the T-55AM, T-55AMD and T-62M1 now have individual hit surfaces that follow the moving lamp and pass damage on to the correct spotlight.
 - Realigned the hull, turret, mantlet, barrel, skirts and tracks to each vehicle’s model. Track hit surfaces move with the suspension. Composite ratings are unchanged.
 - Drozd expends one round per incoming projectile, even if several T-55AMDs detect it. A miss, repeat detection by another T-55AMD or fragments from the same shot cannot trigger a second launch. Separate projectiles are still handled independently, even in one frame. Existing `AMD APS` settings still apply.
 - Press **Reticle Illumination** (default `I`) in the active sight to switch between dark and illuminated red markings. Illumination starts on at night and off by day. Each sight remembers its own setting and uses your GHPC key binding.
@@ -92,6 +93,6 @@ Install the .NET 8 SDK. In PowerShell, run the following from the repository roo
 .\build.ps1 -Bin "D:\Games\Gunner HEAT PC\Bin"
 ```
 
-The build reads GHPC and MelonLoader references from that folder and writes `Staging/Mods/TrioPack.dll`. Install the matching [full ZIP](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.4/T-55AM-AMD-T-62M1-0.1.4-full.zip) for meshes and textures, then replace the DLL in `Bin/Mods`. GitHub source archives contain the build inputs only.
+The build reads GHPC and MelonLoader references from that folder and writes `Staging/Mods/TrioPack.dll`. Install the matching [full ZIP](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.5/T-55AM-AMD-T-62M1-0.1.5-full.zip) for meshes and textures, then replace the DLL in `Bin/Mods`. GitHub source archives contain the build inputs only.
 
 An unofficial GHPC mod by KARE. Game and third-party assets belong to their respective owners.

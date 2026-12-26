@@ -1,6 +1,6 @@
 # T-55AM / T-55AMD / T-62M1 · Gunner, HEAT, PC!
 
-[English](README.md) · [下载完整包 v0.1.4](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.4/T-55AM-AMD-T-62M1-0.1.4-full.zip) · [更新记录](CHANGELOG.md) · [问题反馈](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/issues)
+[English](README.md) · [下载完整包 v0.1.5](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.5/T-55AM-AMD-T-62M1-0.1.5-full.zip) · [更新记录](CHANGELOG.md) · [问题反馈](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/issues)
 
 三辆车可单独选择，也能在展示场并排出现。T-55AM 和 T-55AMD 各自配弹，默认都带 3D3 烟雾弹。T-55AMD 有 8 枚主动防护拦截弹，T-62M1 使用独立的 115 毫米弹药。
 
@@ -44,6 +44,7 @@
 
 ## 命中区域与主动防护
 
+- T-55AM、T-55AMD 和 T-62M1 的红外大灯现在各有贴合模型的命中面，随灯体俯仰，命中会损坏对应车辆的大灯。
 - 按每辆车的外形重新对齐车体、炮塔、炮盾、炮管、裙板和履带的命中区域，履带命中面随悬挂起伏。各车型的复合装甲数值不变。
 - T-55AMD 的“鸫”对同一枚来弹只消耗一发拦截弹。首次拦截落空、跨车重复检测和同一枚弹的破片都不会再消耗弹药。同一帧的不同来弹仍分别处理。原有 `AMD APS` 设置继续生效。
 - 在当前瞄具中按 **分划照明**（`Reticle Illumination`，默认 `I`）切换黑色和亮红色分划。夜间默认点亮，白天默认关闭。各瞄具独立记忆开关状态，按键跟随游戏设置。
@@ -94,6 +95,6 @@ T-55AMD 有 8 枚可见拦截弹，按炮塔上的模型管轴分别覆盖。发
 .\build.ps1 -Bin "D:\Games\Gunner HEAT PC\Bin"
 ```
 
-构建脚本引用本机 GHPC 和 MelonLoader，输出 `Staging/Mods/TrioPack.dll`。先用[同版本完整包](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.4/T-55AM-AMD-T-62M1-0.1.4-full.zip)安装网格与贴图，再替换 `Bin/Mods` 下的同名 DLL。GitHub 自动生成的源码包只包含编译所需的项目文件。
+构建脚本引用本机 GHPC 和 MelonLoader，输出 `Staging/Mods/TrioPack.dll`。先用[同版本完整包](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.5/T-55AM-AMD-T-62M1-0.1.5-full.zip)安装网格与贴图，再替换 `Bin/Mods` 下的同名 DLL。GitHub 自动生成的源码包只包含编译所需的项目文件。
 
 KARE 制作的 GHPC 非官方模组。游戏及第三方素材的权利归各自权利人所有。

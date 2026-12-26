@@ -202,6 +202,8 @@ namespace Kare.Trio
             Bind("drive_turret_v", m ? "manual elevation" : "vertical drive");
             Bind("optic_gun", m ? "Optic" : "gunner sight");
             Bind("optic_turret_08", m ? "Optic" : "gunner sight", !m);
+            if (equipment.TryGetValue(m ? "IR spotlight" : "LP_IRlamp.001", out var spotlight))
+                Connect(shells["Searchlight"], spotlight);
             Connect(shells["Barrel"], equipment[m ? "barrel" : "gun barrel"]);
             Connect(shells["Left track"], equipment[m ? "track_L_armour" : "tracks_R.002"]);
             Connect(shells["Right track"], equipment[m ? "track_R_armour" : "tracks_R.001"]);

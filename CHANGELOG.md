@@ -2,6 +2,12 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Releases](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases)
 
+## v0.1.5
+
+- T-55AM、T-55AMD 和 T-62M1 的红外大灯现在各有贴合模型的命中面，随灯体俯仰，命中会损坏对应车辆的大灯。
+
+- The IR searchlights on the T-55AM, T-55AMD and T-62M1 now have individual hit surfaces that follow the moving lamp and pass damage on to the correct spotlight.
+
 ## v0.1.4
 
 - 按每辆车的外形重新对齐车体、炮塔、炮盾、炮管、裙板和履带的命中区域，履带命中面随悬挂起伏。各车型的复合装甲数值不变。

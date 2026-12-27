@@ -244,6 +244,14 @@ namespace Kare.Trio
             ir?.Pose(pitch);
         }
 
+        internal void BeforeRoundBatch()
+        {
+            if (!ready || gameHits == null || !model || !vehicle) return;
+            if (separation?.InFlight != true && nativeTurret && nativeGun)
+                Pose(false);
+            gameHits.SyncBodies();
+        }
+
         internal void BeforeFire()
         {
             if (!ready || separation?.InFlight == true || !isActiveAndEnabled || !nativeTurret || !nativeGun || !model || !vehicle)

@@ -2,6 +2,12 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Releases](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases)
 
+## v0.1.7
+
+- 车辆行驶和转塔时，在游戏处理弹丸前同步受击模型，修复命中位置滞后一帧的问题。装甲参数、伤害规则和配弹保持不变。
+
+- Hitboxes now follow hull and turret movement before the game checks each batch of impacts. This fixes a one-frame delay. Armor values, damage rules and ammunition settings are unchanged.
+
 ## v0.1.6
 
 - T-55AM、T-55AMD、T-62M1 的炮塔与火炮随游戏判定的殉爆分离移动，战后回放可查看分离前后状态。

@@ -55,6 +55,7 @@ namespace Kare.Trio
         int inspectionRendererCount = -1;
         int detachedCount = -1;
 
+        TurretSeparation separation;
         string driver = "rig";
         internal NativeHitMask HitMask => nativeHits;
         public int NativeCount => hidden.Count;
@@ -92,6 +93,12 @@ namespace Kare.Trio
                 rig["emtr_mg_aa_flame_01"].joint, "DShKM");
             gameHits = new GameHitBinding(owner, inspection);
             gameHits.AttachBelts(left, right);
+            foreach (var part in owner.GetComponentsInChildren<GHPC.Effects.DetachableParent>(true))
+                if (part.Transform == nativeTurret && nativeTurret != null)
+                {
+                    separation = new TurretSeparation(owner, part, rig);
+                    break;
+                }
             ready = true;
         }
 
@@ -227,7 +234,7 @@ namespace Kare.Trio
 
         void Pose(bool initial)
         {
-            if (nativeTurret == null || nativeGun == null)
+            if (separation?.InFlight == true || nativeTurret == null || nativeGun == null)
                 return;
             var yaw = art["bone_turret"];
             yaw.Pose(Quaternion.AngleAxis(nativeTurret.localEulerAngles.y, Vector3.up));
@@ -239,7 +246,7 @@ namespace Kare.Trio
 
         internal void BeforeFire()
         {
-            if (!ready || !isActiveAndEnabled || !nativeTurret || !nativeGun || !model || !vehicle)
+            if (!ready || separation?.InFlight == true || !isActiveAndEnabled || !nativeTurret || !nativeGun || !model || !vehicle)
                 return;
             Pose(false);
             stations?.Align();
@@ -257,6 +264,7 @@ namespace Kare.Trio
             }
             try
             {
+                separation?.Sync();
                 if (Time.unscaledTime >= nextScan)
                     Refresh();
                 HideOriginals();
@@ -265,6 +273,7 @@ namespace Kare.Trio
                 NativeInspection.Step(inspection);
                 fit.Step(left, right, Time.deltaTime);
                 Pose(false);
+                separation?.RecordPose();
                 stations?.Step();
                 gameHits?.StepInterior(nativeHits);
                 if (gameHits != null && gameHits.Failed)
@@ -295,6 +304,7 @@ namespace Kare.Trio
         void OnDestroy()
         {
             ready = false;
+            separation?.Dispose();
             stations?.Release();
 
             smoke?.Release();

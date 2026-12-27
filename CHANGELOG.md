@@ -2,6 +2,14 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Releases](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases)
 
+## v0.1.6
+
+- T-55AM、T-55AMD、T-62M1 的炮塔与火炮随游戏判定的殉爆分离移动，战后回放可查看分离前后状态。
+- 增加三款车的漆面磨损。配弹、替换率和 T-55AMD 拦截配置保留。
+
+- The T-55AM, T-55AMD and T-62M1 turrets and guns now follow in-game turret separation during a cook-off and in the after-action review.
+- Weathered the painted surfaces on all three tanks. Loadouts, replacement rates and T-55AMD interception settings are preserved.
+
 ## v0.1.5
 
 - T-55AM、T-55AMD 和 T-62M1 的红外大灯现在各有贴合模型的命中面，随灯体俯仰，命中会损坏对应车辆的大灯。

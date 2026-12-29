@@ -51,6 +51,16 @@ namespace Kare.Trio
 
         RunningGear left, right;
         float started, nextScan;
+        bool scheduled;
+        static int lastAuditFrame = -1;
+        bool TimeForReview()
+        {
+            if (Time.unscaledTime < nextScan) return false;
+            if (Time.unscaledTime - started < 4f) return true;
+            if (lastAuditFrame == Time.frameCount) return false;
+            lastAuditFrame = Time.frameCount;
+            return true;
+        }
         bool ready, reported;
         int inspectionRendererCount = -1;
         int detachedCount = -1;
@@ -142,6 +152,13 @@ namespace Kare.Trio
         {
             float now = Time.unscaledTime;
             nextScan = now + (now - started < 4f ? .25f : 1.5f);
+            if (now - started >= 4f && !scheduled)
+            {
+                // Phase the periodic audit across packs and instances. Never delay
+                // the initial binding, spawn events, hit or camera updates.
+                scheduled = true;
+                nextScan = now + .25f + .31f * 2 + (Mathf.Abs(vehicle.GetInstanceID()) % 13) * .021f;
+            }
             if (!reported || nativeTurret == null || nativeGun == null || driver == "rig")
                 ResolvePivots();
             caseVisual?.Refresh();
@@ -273,7 +290,7 @@ namespace Kare.Trio
             try
             {
                 separation?.Sync();
-                if (Time.unscaledTime >= nextScan)
+                if (TimeForReview())
                     Refresh();
                 HideOriginals();
                 ammoMask?.Step();

@@ -14,7 +14,7 @@ using MelonLoader.Utils;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-[assembly: MelonInfo(typeof(Kare.Trio.VehicleMod), "T-55AM / AMD / T-62M1", "0.1.7", "kare984")]
+[assembly: MelonInfo(typeof(Kare.Trio.VehicleMod), "T-55AM / AMD / T-62M1", "0.1.8", "kare984")]
 [assembly: MelonGame("Radian Simulations LLC", "GHPC")]
 
 namespace Kare.Trio

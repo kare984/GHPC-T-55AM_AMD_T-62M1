@@ -1,10 +1,11 @@
 # T-55AM / T-55AMD / T-62M1 · Gunner, HEAT, PC!
 
-[English](README.md) · [下载完整包 v0.1.7](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.7/T-55AM-AMD-T-62M1-0.1.7-full.zip) · [更新记录](CHANGELOG.md) · [问题反馈](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/issues)
+[English](README.md) · [下载完整包 v0.1.8](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.8/T-55AM-AMD-T-62M1-0.1.8-full.zip) · [更新记录](CHANGELOG.md) · [问题反馈](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/issues)
 
-**v0.1.7**
+**v0.1.8**
 
-- 车辆行驶和转塔时，在游戏处理弹丸前同步受击模型，修复命中位置滞后一帧的问题。装甲参数、伤害规则和配弹保持不变。
+- 多辆车同时出场时，各车错开检查模型的时间。观察、射击和查看内构时，游戏只复查本次重新启用的那组碰撞体。
+- 弹药模型被游戏回收再用时会解除原车的隐藏状态。装甲、配弹、伤害和原有配置保持不变。
 
 三辆车可单独选择，也能在展示场并排出现。T-55AM 和 T-55AMD 各自配弹，默认都带 3D3 烟雾弹。T-55AMD 有 8 枚主动防护拦截弹，T-62M1 使用独立的 115 毫米弹药。
 
@@ -99,6 +100,6 @@ T-55AMD 有 8 枚可见拦截弹，按炮塔上的模型管轴分别覆盖。发
 .\build.ps1 -Bin "D:\Games\Gunner HEAT PC\Bin"
 ```
 
-构建脚本引用本机 GHPC 和 MelonLoader，输出 `Staging/Mods/TrioPack.dll`。先用[同版本完整包](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.7/T-55AM-AMD-T-62M1-0.1.7-full.zip)安装网格与贴图，再替换 `Bin/Mods` 下的同名 DLL。GitHub 自动生成的源码包只包含编译所需的项目文件。
+构建脚本引用本机 GHPC 和 MelonLoader，输出 `Staging/Mods/TrioPack.dll`。先用[同版本完整包](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.8/T-55AM-AMD-T-62M1-0.1.8-full.zip)安装网格与贴图，再替换 `Bin/Mods` 下的同名 DLL。GitHub 自动生成的源码包只包含编译所需的项目文件。
 
 KARE 制作的 GHPC 非官方模组。游戏及第三方素材的权利归各自权利人所有。

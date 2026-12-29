@@ -1,10 +1,11 @@
 # T-55AM / T-55AMD / T-62M1 · Gunner, HEAT, PC!
 
-[简体中文](README.zh-CN.md) · [Download the full package v0.1.7](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.7/T-55AM-AMD-T-62M1-0.1.7-full.zip) · [Release notes](CHANGELOG.md) · [Report an issue](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/issues)
+[简体中文](README.zh-CN.md) · [Download the full package v0.1.8](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.8/T-55AM-AMD-T-62M1-0.1.8-full.zip) · [Release notes](CHANGELOG.md) · [Report an issue](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/issues)
 
-**v0.1.7**
+**v0.1.8**
 
-- Hitboxes now follow hull and turret movement before the game checks each batch of impacts. This fixes a one-frame delay. Armor values, damage rules and ammunition settings are unchanged.
+- Vehicles now stagger periodic model checks. When a sight, shot or inspection activates a group of colliders, only that group needs a fresh check.
+- Reused ammunition models shed the previous vehicle’s visibility settings. Armor, loadouts, damage and preferences are unchanged.
 
 Choose each of the three vehicles separately or see them side by side in the showcase. The T-55AM and T-55AMD have independent loadouts, both with 3D3 smoke by default. The T-55AMD carries eight Drozd countermeasures. The T-62M1 uses its own 115 mm ammunition.
 
@@ -97,6 +98,6 @@ Install the .NET 8 SDK. In PowerShell, run the following from the repository roo
 .\build.ps1 -Bin "D:\Games\Gunner HEAT PC\Bin"
 ```
 
-The build reads GHPC and MelonLoader references from that folder and writes `Staging/Mods/TrioPack.dll`. Install the matching [full ZIP](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.7/T-55AM-AMD-T-62M1-0.1.7-full.zip) for meshes and textures, then replace the DLL in `Bin/Mods`. GitHub source archives contain the build inputs only.
+The build reads GHPC and MelonLoader references from that folder and writes `Staging/Mods/TrioPack.dll`. Install the matching [full ZIP](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.8/T-55AM-AMD-T-62M1-0.1.8-full.zip) for meshes and textures, then replace the DLL in `Bin/Mods`. GitHub source archives contain the build inputs only.
 
 An unofficial GHPC mod by KARE. Game and third-party assets belong to their respective owners.

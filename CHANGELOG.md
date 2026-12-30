@@ -2,6 +2,14 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Releases](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases)
 
+## v0.1.9
+
+- 三辆车各有一套按车形裁剪的季节伪装网、炮管网套和磨损冬漆。T-55AMD 让开了“鸫”系统，T-62M1 绕开炮塔观瞄，尾网系在帆布卷的束带上。
+- 重新安排挂点和绳扣，避开观瞄和设备。行驶、转向和刹车时下摆和碎布会摆动，炮管网套的绑带保持收紧。
+
+- Each tank now has its own seasonal net, barrel wrap and worn winter finish. The T-55AMD leaves the Drozd equipment exposed. The T-62M1 net is cut around the turret optics and lashed to the straps on the rear roll.
+- Repositioned ties and keepers clear of the optics and equipment. Hems and fabric tabs sway with movement, steering and braking. The straps around the barrel stay tight.
+
 ## v0.1.8
 
 - 多辆车同时出场时，各车错开检查模型的时间。观察、射击和查看内构时，游戏只复查本次重新启用的那组碰撞体。

@@ -12,6 +12,7 @@ namespace Kare.Trio
     [DefaultExecutionOrder(1000)]
     internal sealed class VisualBinding : MonoBehaviour
     {
+        Canopy net;
         struct Original
         {
             public Renderer value;
@@ -109,6 +110,7 @@ namespace Kare.Trio
                     separation = new TurretSeparation(owner, part, rig);
                     break;
                 }
+            net=new Canopy(rig);
             ready = true;
         }
 
@@ -310,6 +312,7 @@ namespace Kare.Trio
                 ir?.Step(inspection.Inspecting || AarController.InAar);
                 convoy?.Step(inspection.Inspecting || AarController.InAar || AarController.ShowXray);
                 smoke?.Step(inspection.Inspecting || AarController.InAar);
+                net?.Step(inspection.Inspecting || AarController.InAar || AarController.ShowXray);
                 if (!reported && Time.unscaledTime - started > 4f)
                 {
                     reported = true;
@@ -329,6 +332,7 @@ namespace Kare.Trio
         void OnDestroy()
         {
             ready = false;
+            net?.Release();
             separation?.Dispose();
             stations?.Release();
 

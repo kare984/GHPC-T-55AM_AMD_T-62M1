@@ -1,11 +1,11 @@
 # T-55AM / T-55AMD / T-62M1 · Gunner, HEAT, PC!
 
-[English](README.md) · [下载完整包 v0.1.8](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.8/T-55AM-AMD-T-62M1-0.1.8-full.zip) · [更新记录](CHANGELOG.md) · [问题反馈](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/issues)
+[English](README.md) · [下载完整包 v0.1.9](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.9/T-55AM-AMD-T-62M1-0.1.9-full.zip) · [更新记录](CHANGELOG.md) · [问题反馈](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/issues)
 
-**v0.1.8**
+**v0.1.9**
 
-- 多辆车同时出场时，各车错开检查模型的时间。观察、射击和查看内构时，游戏只复查本次重新启用的那组碰撞体。
-- 弹药模型被游戏回收再用时会解除原车的隐藏状态。装甲、配弹、伤害和原有配置保持不变。
+- 三辆车各有一套按车形裁剪的季节伪装网、炮管网套和磨损冬漆。T-55AMD 让开了“鸫”系统，T-62M1 绕开炮塔观瞄，尾网系在帆布卷的束带上。
+- 重新安排挂点和绳扣，避开观瞄和设备。行驶、转向和刹车时下摆和碎布会摆动，炮管网套的绑带保持收紧。
 
 三辆车可单独选择，也能在展示场并排出现。T-55AM 和 T-55AMD 各自配弹，默认都带 3D3 烟雾弹。T-55AMD 有 8 枚主动防护拦截弹，T-62M1 使用独立的 115 毫米弹药。
 
@@ -46,6 +46,23 @@
 每辆车可带 1 至 42 发主炮弹。数量为 0 的弹种不会装车。手动设为负数、总量为 0 或超过 42 时，仅该车回退到默认配弹。两型 T-55 各有 18 个湿式弹架位置，T-62M1 有 16 个。每种已选弹药先在待发架安排两发，只有一发的就放一发。剩余位置按配弹比例分配。装填与补弹沿用游戏弹架机制。装满后，通常可见膛内 1 发、架上 41 发。
 
 替换率 0 会关闭该车型的自动替换，仍可独立生成。两个 T-55 选项各自抽取，均未选中时保留原车。两者同时选中时优先补齐编队中缺少的车型，同时开启 100% 且同一批次内有至少两辆 T55A 时保证各有一辆，多余车位随机分配。单独生成的车位逐个判定。T62M1 只处理 T62。若其他模组先改了来源车型，已改名的车不会再强行替换。ATAC 开启战役选项且将 T55A 全部替换时尤其需要留意。
+
+## 涂装与季节伪装网
+
+![T-55AM、T-55AMD 和 T-62M1 的季节外观](docs/images/seasonal-trio.jpg)
+
+![T-62M1 炮塔和观瞄窗口近景](docs/images/t62-sight.jpg)
+
+首次运行后退出游戏，修改 `UserData/MelonPreferences.cfg`。设置位于 `[T55AM_AMD_T62M1]`。每项前加车型名和一个空格，例如 `"T62M1 Appearance Season" = "Winter"` 只为 T-62M1 指定冬季。另两款车使用 `T55AM` 或 `T55AMD`。
+
+| 设置 | 默认值 | 用途 |
+| --- | --- | --- |
+| `Appearance Season` | `"Auto"` | 跟随场景。也可指定 `"Summer"` 春夏绿叶、`"Autumn"` 秋季枯叶或 `"Winter"` 冬季雪地。 |
+| `Summer Camouflage Net`、`Autumn Camouflage Net`、`Winter Camouflage Net` | 各为 `true` | 将某一季的选项改为 `false` 可在该季节卸网。 |
+| `Barrel Net` | `true` | 挂网时同时装上主炮炮管网套。 |
+| `Winter Paint` | `true` | 冬季换用带磨损的白色涂装。伪装网可单独开关。 |
+
+网片只改变外观，不增加装甲和命中区域。请安装完整包，确保新涂装文件一并装入。
 
 ## 命中区域与主动防护
 
@@ -100,6 +117,6 @@ T-55AMD 有 8 枚可见拦截弹，按炮塔上的模型管轴分别覆盖。发
 .\build.ps1 -Bin "D:\Games\Gunner HEAT PC\Bin"
 ```
 
-构建脚本引用本机 GHPC 和 MelonLoader，输出 `Staging/Mods/TrioPack.dll`。先用[同版本完整包](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.8/T-55AM-AMD-T-62M1-0.1.8-full.zip)安装网格与贴图，再替换 `Bin/Mods` 下的同名 DLL。GitHub 自动生成的源码包只包含编译所需的项目文件。
+构建脚本引用本机 GHPC 和 MelonLoader，输出 `Staging/Mods/TrioPack.dll`。先用[同版本完整包](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.9/T-55AM-AMD-T-62M1-0.1.9-full.zip)安装网格与贴图，再替换 `Bin/Mods` 下的同名 DLL。GitHub 自动生成的源码包只包含编译所需的项目文件。
 
 KARE 制作的 GHPC 非官方模组。游戏及第三方素材的权利归各自权利人所有。

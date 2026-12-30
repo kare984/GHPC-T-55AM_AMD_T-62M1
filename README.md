@@ -1,11 +1,11 @@
 # T-55AM / T-55AMD / T-62M1 · Gunner, HEAT, PC!
 
-[简体中文](README.zh-CN.md) · [Download the full package v0.1.8](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.8/T-55AM-AMD-T-62M1-0.1.8-full.zip) · [Release notes](CHANGELOG.md) · [Report an issue](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/issues)
+[简体中文](README.zh-CN.md) · [Download the full package v0.1.9](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.9/T-55AM-AMD-T-62M1-0.1.9-full.zip) · [Release notes](CHANGELOG.md) · [Report an issue](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/issues)
 
-**v0.1.8**
+**v0.1.9**
 
-- Vehicles now stagger periodic model checks. When a sight, shot or inspection activates a group of colliders, only that group needs a fresh check.
-- Reused ammunition models shed the previous vehicle’s visibility settings. Armor, loadouts, damage and preferences are unchanged.
+- Each tank now has its own seasonal net, barrel wrap and worn winter finish. The T-55AMD leaves the Drozd equipment exposed. The T-62M1 net is cut around the turret optics and lashed to the straps on the rear roll.
+- Repositioned ties and keepers clear of the optics and equipment. Hems and fabric tabs sway with movement, steering and braking. The straps around the barrel stay tight.
 
 Choose each of the three vehicles separately or see them side by side in the showcase. The T-55AM and T-55AMD have independent loadouts, both with 3D3 smoke by default. The T-55AMD carries eight Drozd countermeasures. The T-62M1 uses its own 115 mm ammunition.
 
@@ -46,6 +46,23 @@ Use the unit ID above as the prefix for each profile.
 Each vehicle accepts 1–42 rounds. Set a type to zero to omit it. A negative count or an invalid total falls back to that vehicle's preset. Wet racks hold 18 rounds on each T-55 and 16 on the T-62M1. Each type starts with at least two rounds in the ready rack when available. A single round also goes in the ready rack. Remaining slots are filled proportionally. Native loading and restocking then take over. A full load normally shows one in the chamber and 41 in the racks.
 
 A zero replacement rate leaves direct selection enabled. The two T-55 rolls are independent. A slot that fails both rolls keeps the stock vehicle. When both succeed the group favors a missing variant. With both rates at 100%, two or more T55A slots in one platoon request guarantee both models. Extra slots are randomized. Single spawns roll individually. T62M1 only replaces T62. Mods which change the source key earlier in the mission setup can take precedence. Check ATAC's campaign replacements if no T55A slots remain.
+
+## Paint and seasonal netting
+
+![Seasonal finishes on the T-55AM, T-55AMD and T-62M1](docs/images/seasonal-trio.jpg)
+
+![Clearance in front of the T-62M1 sight](docs/images/t62-sight.jpg)
+
+After the first launch, close GHPC before editing `UserData/MelonPreferences.cfg`. In `[T55AM_AMD_T62M1]`, prefix the setting with `T55AM `, `T55AMD ` or `T62M1 `, including the space. For example, `"T62M1 Appearance Season" = "Winter"` changes only the T-62M1.
+
+| Setting | Default | Effect |
+| --- | --- | --- |
+| `Appearance Season` | `"Auto"` | Follow the scene or use `"Summer"` for spring and summer, `"Autumn"` for dry leaves or `"Winter"` for snow. |
+| `Summer Camouflage Net`, `Autumn Camouflage Net`, `Winter Camouflage Net` | `true` each | Set the corresponding season to `false` to stow the net. |
+| `Barrel Net` | `true` | Include the main gun wrap when the net is fitted. |
+| `Winter Paint` | `true` | Use worn white camouflage in winter. The net has a separate switch. |
+
+The nets are cosmetic. They add no hit surfaces or armor. Install the full package to include the new paint files.
 
 ## Hit surfaces and Drozd
 
@@ -98,6 +115,6 @@ Install the .NET 8 SDK. In PowerShell, run the following from the repository roo
 .\build.ps1 -Bin "D:\Games\Gunner HEAT PC\Bin"
 ```
 
-The build reads GHPC and MelonLoader references from that folder and writes `Staging/Mods/TrioPack.dll`. Install the matching [full ZIP](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.8/T-55AM-AMD-T-62M1-0.1.8-full.zip) for meshes and textures, then replace the DLL in `Bin/Mods`. GitHub source archives contain the build inputs only.
+The build reads GHPC and MelonLoader references from that folder and writes `Staging/Mods/TrioPack.dll`. Install the matching [full ZIP](https://github.com/kare984/GHPC-T-55AM_AMD_T-62M1/releases/download/v0.1.9/T-55AM-AMD-T-62M1-0.1.9-full.zip) for meshes and textures, then replace the DLL in `Bin/Mods`. GitHub source archives contain the build inputs only.
 
 An unofficial GHPC mod by KARE. Game and third-party assets belong to their respective owners.

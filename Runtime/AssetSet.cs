@@ -75,6 +75,8 @@ namespace Kare.Trio
             foreach (var tex in textures.Values)
                 if (tex != null)
                     UnityEngine.Object.Destroy(tex);
+            FreeCoat();
+            paints.Clear();
             materials.Clear();
             meshes.Clear();
             textures.Clear();
@@ -126,7 +128,7 @@ namespace Kare.Trio
             bool filter = m.name == "luna_filter_glass";
             bool track = m.name.Contains("track");
             bool screen = m.name == "net_f" || m.name == "net_b";
-            var albedo = LoadTexture(m.albedo, false);
+            var albedo = BodyColor(m);
             var normal = LoadTexture(m.normal, true);
             var metallic = LoadTexture(m.metallic, true);
             string name = variant.Key + "_" + m.name;
@@ -137,6 +139,7 @@ namespace Kare.Trio
                 var vehicle = VehicleFinish.TryCreate(native, name, albedo, normal, metallic);
                 if (vehicle)
                 {
+                    TrackCoat(m,vehicle);
                     materials.Add(m.name, vehicle);
                     return vehicle;
                 }
@@ -189,6 +192,7 @@ namespace Kare.Trio
                 mat.EnableKeyword("_ALPHATEST_ON");
                 mat.renderQueue = (int)RenderQueue.AlphaTest;
             }
+            TrackCoat(m,mat);
             materials.Add(m.name, mat);
             return mat;
         }

@@ -51,6 +51,7 @@ namespace Kare.Trio
             foreach (var v in VehicleVariant.All)
             {
                 int index = v.Index;
+                Wardrobe.Register(v.Key,group,v.Key+" ");
                 Chances[index] = group.CreateEntry(v.Template + " to " + v.Key, 100,
                     description: v.Display + " 任务替换百分比 0-100。0 仍允许独立生成。两型 T-55 均为 100 时同排尽量各留一辆。");
                 modes[index] = group.CreateEntry(v.Key + " Ammo Mode", Preset,

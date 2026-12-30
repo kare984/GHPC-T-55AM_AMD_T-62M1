@@ -14,7 +14,7 @@ using MelonLoader.Utils;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-[assembly: MelonInfo(typeof(Kare.Trio.VehicleMod), "T-55AM / AMD / T-62M1", "0.1.8", "kare984")]
+[assembly: MelonInfo(typeof(Kare.Trio.VehicleMod), "T-55AM / AMD / T-62M1", "0.1.9", "kare984")]
 [assembly: MelonGame("Radian Simulations LLC", "GHPC")]
 
 namespace Kare.Trio
@@ -156,6 +156,7 @@ namespace Kare.Trio
                 item.Release();
             sets.Clear();
             RoundCatalog.Release();
+            Loom.Clear();
             DrozdEffects.Release();
             ConvoyGlass.Release();
         }
@@ -165,6 +166,8 @@ namespace Kare.Trio
             if (!initialized)
                 return;
             float now = Time.realtimeSinceStartup;
+            if(sets.Count>0 && Wardrobe.Check(now))
+                foreach(var data in sets.Values)data.CheckCoat();
             if (now >= nextLookup)
             {
                 nextLookup = now + (Time.timeSinceLevelLoad < 5f ? .7f : 6f);
